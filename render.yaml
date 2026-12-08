@@ -1,0 +1,14 @@
+# Render settings. Only Render reads this file.
+# Render asks you for the two values marked "sync: false" when you deploy.
+services:
+  - type: web
+    name: sefaria-proxy
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: SEFARIA_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false

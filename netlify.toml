@@ -1,0 +1,13 @@
+# Netlify settings. Only Netlify reads this file.
+# Your key does NOT go here: add it in Netlify's dashboard (see docs/hosts/netlify.md).
+
+[build]
+  publish = "hosts/netlify/public"
+
+[functions]
+  directory = "hosts/netlify/functions"
+
+# What the "Deploy to Netlify" button asks for.
+[template.environment]
+  SEFARIA_API_KEY = "Your Sefaria API key (starts with sfr_)"
+  ALLOWED_ORIGINS = "Your website(s), separated by commas, for example: example.com"
