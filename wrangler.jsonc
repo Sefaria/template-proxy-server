@@ -1,0 +1,7 @@
+// Cloudflare Workers settings. Only Cloudflare reads this file.
+// Your key does NOT go here: add it as a secret (see docs/hosts/cloudflare.md).
+{
+  "name": "sefaria-proxy",
+  "main": "hosts/cloudflare.js",
+  "compatibility_date": "2026-12-01"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "sefaria-proxy",
+  "description": "A tiny proxy that keeps your Sefaria API key off your web page.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node hosts/node.js",
+    "dev": "node --env-file=.env hosts/node.js",
+    "test": "node --test"
+  },
+  "cloudflare": {
+    "bindings": {
+      "SEFARIA_API_KEY": { "description": "Your Sefaria API key (starts with sfr_). Create it at sefaria.org → Settings → Developer Settings, with 'Limit to website' off." },
+      "ALLOWED_ORIGINS": { "description": "The website(s) allowed to use this proxy, separated by commas. Example: example.com, localhost:5173" }
+    }
+  }
+}

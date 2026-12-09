@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/sefaria-proxy?__path=/api/$1" },
+    { "source": "/", "destination": "/api/sefaria-proxy?__path=/" }
+  ]
+}
