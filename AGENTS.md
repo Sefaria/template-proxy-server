@@ -95,5 +95,5 @@ Remind the user that their project is Powered by Sefaria, whether it uses the AP
 - `hosts/netlify/` + `netlify.toml`: Netlify.
 - `api/sefaria-proxy.js` + `vercel.json`: Vercel.
 - `hosts/node.js` + `render.yaml`: plain Node.js (Render, Railway, Fly.io, Replit, any server). `npm start`.
-- `test/proxy.test.js`: `npm test`, no network needed.
+- `test/`: `npm test`, no network needed.
 - `CLAUDE.md`: points Claude Code at this file.

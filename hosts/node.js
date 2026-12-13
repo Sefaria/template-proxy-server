@@ -13,19 +13,35 @@ const port = process.env.PORT || 8787;
 
 createServer(async (req, res) => {
   // Turn Node's request into a standard Request...
-  const chunks = [];
-  for await (const chunk of req) chunks.push(chunk);
-  const hasBody = req.method !== "GET" && req.method !== "HEAD";
-  const request = new Request(`http://${req.headers.host}${req.url}`, {
-    method: req.method,
-    headers: req.headers,
-    body: hasBody ? Buffer.concat(chunks) : undefined,
-  });
+  let request;
+  try {
+    const chunks = [];
+    for await (const chunk of req) chunks.push(chunk);
+    const hasBody = req.method !== "GET" && req.method !== "HEAD";
+    request = new Request(`http://${req.headers.host}${req.url}`, {
+      method: req.method,
+      headers: req.headers,
+      body: hasBody ? Buffer.concat(chunks) : undefined,
+    });
+  } catch {
+    // A request too broken to read (a nonsense address, for example) gets a
+    // plain refusal. Without this, one bad request would stop the server.
+    res.writeHead(400).end("Bad request");
+    return;
+  }
 
-  // ...let the proxy answer it...
-  const response = await handleRequest(request, process.env);
+  try {
+    // ...let the proxy answer it...
+    const response = await handleRequest(request, process.env);
 
-  // ...and send the standard Response back through Node.
-  res.writeHead(response.status, Object.fromEntries(response.headers));
-  res.end(Buffer.from(await response.arrayBuffer()));
+    // ...and send the standard Response back through Node.
+    const body = Buffer.from(await response.arrayBuffer());
+    res.writeHead(response.status, Object.fromEntries(response.headers));
+    res.end(body);
+  } catch (error) {
+    // Anything unexpected: report it and keep serving everyone else.
+    console.error(error);
+    if (!res.headersSent) res.writeHead(500);
+    res.end("The proxy hit an unexpected error.");
+  }
 }).listen(port, () => console.log(`Sefaria proxy running at http://localhost:${port}`));
